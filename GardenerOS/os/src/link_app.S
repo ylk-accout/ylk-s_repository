@@ -3,7 +3,7 @@
     .section .data
     .global _num_app
 _num_app:
-    .quad 10
+    .quad 12
     .quad app_0_start
     .quad app_1_start
     .quad app_2_start
@@ -14,7 +14,24 @@ _num_app:
     .quad app_7_start
     .quad app_8_start
     .quad app_9_start
-    .quad app_9_end
+    .quad app_10_start
+    .quad app_11_start
+    .quad app_11_end
+
+    .global _app_names
+_app_names:
+    .string "00hello_world"
+    .string "00power_3"
+    .string "00write_a"
+    .string "01power_5"
+    .string "01store_fault"
+    .string "01write_b"
+    .string "02power"
+    .string "02power_7"
+    .string "02write_c"
+    .string "03sleep"
+    .string "initproc"
+    .string "user_shell"
 
     .section .data
     .global app_0_start
@@ -95,3 +112,19 @@ app_8_end:
 app_9_start:
     .incbin "../user/target/riscv64gc-unknown-none-elf/release/03sleep"
 app_9_end:
+
+    .section .data
+    .global app_10_start
+    .global app_10_end
+    .align 3
+app_10_start:
+    .incbin "../user/target/riscv64gc-unknown-none-elf/release/initproc"
+app_10_end:
+
+    .section .data
+    .global app_11_start
+    .global app_11_end
+    .align 3
+app_11_start:
+    .incbin "../user/target/riscv64gc-unknown-none-elf/release/user_shell"
+app_11_end:
